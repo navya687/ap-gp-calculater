@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AP & GP Calculator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 360px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .container:hover {
+      transform: scale(1.02);
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #007BFF;
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    input:focus {
+      border-color: #007BFF;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0,123,255,0.5);
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 18px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #222;
+      background: #f1f1f1;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      background: #eee;
+      color: #333;
+      margin: 5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #007BFF;
+      color: #fff;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📐 AP & GP Calculator</h2>
+    
+    <div>
+      <button class="tab-btn active" onclick="showTab('ap')">Arithmetic Progression</button>
+      <button class="tab-btn" onclick="showTab('gp')">Geometric Progression</button>
+    </div>
+    
+    <!-- AP Calculator -->
+    <div id="ap" class="tab">
+      <input type="number" id="ap_a" placeholder="First term (a)">
+      <input type="number" id="ap_d" placeholder="Common difference (d)">
+      <input type="number" id="ap_n" placeholder="Number of terms (n)">
+      <button onclick="calculateAP()">Calculate AP</button>
+      <div class="result" id="ap_result"></div>
+    </div>
+    
+    <!-- GP Calculator -->
+    <div id="gp" class="tab" style="display:none;">
+      <input type="number" id="gp_a" placeholder="First term (a)">
+      <input type="number" id="gp_r" placeholder="Common ratio (r)">
+      <input type="number" id="gp_n" placeholder="Number of terms (n)">
+      <button onclick="calculateGP()">Calculate GP</button>
+      <div class="result" id="gp_result"></div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      document.querySelectorAll('.tab').forEach(el => el.style.display = "none");
+      document.getElementById(tab).style.display = "block";
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    function calculateAP() {
+      let a = parseFloat(document.getElementById("ap_a").value);
+      let d = parseFloat(document.getElementById("ap_d").value);
+      let n = parseInt(document.getElementById("ap_n").value);
+      
+      if(isNaN(a) || isNaN(d) || isNaN(n) || n <= 0) {
+        document.getElementById("ap_result").innerText = "⚠️ Please enter valid values!";
+        return;
+      }
+      
+      let nthTerm = a + (n - 1) * d;
+      let sum = (n / 2) * (2 * a + (n - 1) * d);
+      
+      document.getElementById("ap_result").innerHTML = 
+        `🔹 nᵗʰ Term = <b>${nthTerm}</b> <br> 🔹 Sum of n terms = <b>${sum}</b>`;
+    }
+
+    function calculateGP() {
+      let a = parseFloat(document.getElementById("gp_a").value);
+      let r = parseFloat(document.getElementById("gp_r").value);
+      let n = parseInt(document.getElementById("gp_n").value);
+      
+      if(isNaN(a) || isNaN(r) || isNaN(n) || n <= 0) {
+        document.getElementById("gp_result").innerText = "⚠️ Please enter valid values!";
+        return;
+      }
+      
+      let nthTerm = a * Math.pow(r, n - 1);
+      let sum;
+      if(r === 1) {
+        sum = a * n;
+      } else {
+        sum = a * (Math.pow(r, n) - 1) / (r - 1);
+      }
+      
+      document.getElementById("gp_result").innerHTML = 
+        `🔹 nᵗʰ Term = <b>${nthTerm}</b> <br> 🔹 Sum of n terms = <b>${sum}</b>`;
+    }
+  </script>
+</body>
+</html>
